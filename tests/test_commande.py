@@ -108,4 +108,3 @@ def test_annuler_remet_le_stock():
     commande.annuler()
     assert produit.stock == 10
     assert commande.statut is StatutCommande.ANNULEE
-    
