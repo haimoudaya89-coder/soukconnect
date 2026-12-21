@@ -14,7 +14,6 @@ Projet fil rouge du module M114 · Développement web et génie logiciel (INNIA,
 | Nom | Compte GitHub | Rôle au TP1 |
 |---|---|---|
 | Aya Haimoud | @haimoudaya89-coder| pilote |
-| Prénom NOM | @compte2 | copilote |
 
 ## Installer le projet
 
