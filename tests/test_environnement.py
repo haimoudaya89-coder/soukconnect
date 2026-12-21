@@ -21,4 +21,3 @@ def test_formater_prix_en_dirhams():
 
 def test_formater_prix_avec_separateur_de_milliers():
     assert formater_prix(Decimal("1249.5")) == "1 249,50 DH"
-
