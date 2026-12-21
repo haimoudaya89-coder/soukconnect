@@ -62,4 +62,3 @@ class Client:
             f"Client(nom={self._nom!r}, email={self._email!r}, "
             f"ville={self._ville!r}, est_pro={self._est_pro!r})"
         )
-    

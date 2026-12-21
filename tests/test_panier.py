@@ -50,8 +50,11 @@ def test_on_ne_peut_pas_depasser_le_stock():
 
 
 def test_une_quantite_nulle_est_refusee():
+    panier = nouveau_panier()
+    produit = huile()
+
     with pytest.raises(QuantiteInvalide):
-        nouveau_panier().ajouter(huile(), 0)
+        panier.ajouter(produit, 0)
 
 
 def test_le_panier_ne_reserve_pas_le_stock():

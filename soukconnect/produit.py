@@ -9,7 +9,7 @@ from soukconnect.cooperative import Cooperative
 from soukconnect.exceptions import QuantiteInvalide, StockInsuffisant
 from soukconnect.outils import arrondir
 
-MOTIF_SKU = re.compile(r"^[A-Z]{3}-[0-9]{2,4}$")  # ex. ARG-250, TAP-01
+MOTIF_SKU = re.compile(r"^[A-Z]{3}-\d{2,4}$")  # ex. ARG-250, TAP-01
 
 
 def verifier_quantite(quantite: int) -> None:

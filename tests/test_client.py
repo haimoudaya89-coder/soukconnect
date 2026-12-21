@@ -17,4 +17,3 @@ def test_un_email_invalide_est_refuse(email):
 
 def test_deux_clients_de_meme_email_sont_egaux():
     assert Client("Y. A.", "y@ex.ma", "Rabat") == Client("Youssef", "Y@EX.MA", "Fès")
-    
