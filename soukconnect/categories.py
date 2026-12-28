@@ -2,9 +2,6 @@
 
 from __future__ import annotations
 
-from collections import deque
-from decimal import Decimal
-
 from soukconnect.produit import Produit
 
 SEPARATEUR = " › "
