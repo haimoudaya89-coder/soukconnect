@@ -28,6 +28,7 @@ class AjouterArticle:
     def annuler(self) -> None:
         self.panier.retirer(self.produit, self.quantite)
 
+
 class RetirerArticle:
     """Retire toute la ligne ; annuler() la remet avec la même quantité."""
 
@@ -37,11 +38,13 @@ class RetirerArticle:
         self._quantite_retiree = 0
 
     def executer(self) -> None:
-        raise NotImplementedError  # À vous : mémoriser la quantité AVANT de retirer
+        self._quantite_retiree = self.panier.quantite_de(self.produit)
+        if self._quantite_retiree > 0:
+            self.panier.retirer(self.produit, self._quantite_retiree)
 
     def annuler(self) -> None:
-        raise NotImplementedError  # À vous
-
+        if self._quantite_retiree > 0:
+            self.panier.ajouter(self.produit, self._quantite_retiree)
 
 class ChangerQuantite:
     """Change la quantité d'un produit déjà dans le panier ; annuler() remet l'ancienne."""
@@ -51,11 +54,21 @@ class ChangerQuantite:
         self.description = f"Quantité de {produit.nom} passée à {nouvelle_quantite}"
         self._ancienne = 0
 
+    def _appliquer(self, cible: int) -> None:
+        actuelle = self.panier.quantite_de(self.produit)
+        if cible == actuelle:
+            return
+        if cible < actuelle:
+            self.panier.retirer(self.produit, actuelle - cible)
+        else:
+            self.panier.ajouter(self.produit, cible - actuelle)
+
     def executer(self) -> None:
-        raise NotImplementedError  # À vous
+        self._ancienne = self.panier.quantite_de(self.produit)
+        self._appliquer(self.nouvelle)
 
     def annuler(self) -> None:
-        raise NotImplementedError  # À vous
+        self._appliquer(self._ancienne)
 
 class Historique:
     """Deux piles : les actions annulables et les actions rétablissables."""
