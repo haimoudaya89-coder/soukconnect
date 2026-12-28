@@ -1,9 +1,10 @@
 """Les produits vendus par les coopératives : une hiérarchie de classes."""
+
 from __future__ import annotations
 
 import re
 from abc import ABC, abstractmethod
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import ROUND_HALF_UP, Decimal
 from typing import TYPE_CHECKING
 
 from soukconnect.exceptions import QuantiteInvalide, StockInsuffisant
@@ -14,7 +15,7 @@ if TYPE_CHECKING:
 DELAI_EXPEDITION_JOURS = 3
 
 # SKU : 3 lettres majuscules, un tiret, puis 2 à 4 chiffres (ex. ARG-250).
-MOTIF_SKU = re.compile(r"^[A-Z]{3}-[0-9]{2,4}$")
+MOTIF_SKU = re.compile(r"^[A-Z]{3}-\d{2,4}$")
 
 
 def arrondir(montant: Decimal) -> Decimal:
@@ -102,10 +103,7 @@ class Produit(ABC):
         return Decimal("0")
 
     def __repr__(self) -> str:
-        return (
-            f"{type(self).__name__}(sku={self._sku!r}, "
-            f"nom={self._nom!r}, prix={self._prix!r})"
-        )
+        return f"{type(self).__name__}(sku={self._sku!r}, nom={self._nom!r}, prix={self._prix!r})"
 
     def __eq__(self, autre: object) -> bool:
         if not isinstance(autre, Produit):
@@ -167,8 +165,7 @@ class ProduitEnStock(Produit):
         self._stock += quantite
 
     def reapprovisionner(self, quantite: int) -> None:
-        verifier_quantite(quantite)
-        self._stock += quantite
+        self.liberer(quantite)
 
     def valeur_stock(self) -> Decimal:
         return arrondir(self._prix * self._stock)
@@ -236,4 +233,3 @@ class ProduitNumerique(Produit):
 
     def delai_livraison_jours(self) -> int:
         return 0
-
