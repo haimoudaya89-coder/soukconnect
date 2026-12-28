@@ -65,6 +65,8 @@ class Commande:
         lignes: list[LigneCommande],
         remise: PolitiqueRemise | None = None,
     ) -> None:
+        if not lignes:
+            raise PanierVide("Une commande contient au moins une ligne")
         self._numero = f"SC-{next(Commande._compteur):04d}"
         self._client = client
         self._lignes = list(lignes)

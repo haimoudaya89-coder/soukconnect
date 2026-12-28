@@ -1,17 +1,32 @@
+"""Politiques de remise : le pattern Strategy (TP3, étape 5)."""
+
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
 from decimal import Decimal
+from typing import Protocol
 
 from soukconnect.outils import arrondir
 
 
-class PolitiqueRemise(ABC):
-    @abstractmethod
+class PolitiqueRemise(Protocol):
     def appliquer(self, montant: Decimal) -> Decimal:
-        """Applique la remise sur un montant et retourne le montant résultant."""
+        """Renvoie le montant après remise."""
 
 
-class SansRemise(PolitiqueRemise):
+class SansRemise:
     def appliquer(self, montant: Decimal) -> Decimal:
-        return arrondir(montant)
+        return montant
+
+
+class RemiseRamadan:
+    TAUX = Decimal("0.15")
+
+    def appliquer(self, montant: Decimal) -> Decimal:
+        return arrondir(montant * (1 - self.TAUX))
+
+
+class RemisePro:
+    TAUX = Decimal("0.10")
+
+    def appliquer(self, montant: Decimal) -> Decimal:
+        return arrondir(montant * (1 - self.TAUX))
