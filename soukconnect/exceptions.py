@@ -36,5 +36,6 @@ class TransitionInterdite(ErreurSoukConnect):
 class PaiementRefuse(ErreurSoukConnect):
     """Levée lorsqu'un paiement est refusé ou dépasse un plafond."""
 
+
 class CodePromoInvalide(ErreurSoukConnect):
     """Levée lorsqu'un code promo est invalide ou expiré."""
