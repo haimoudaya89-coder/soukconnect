@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 ﻿name: ci
+=======
+name: ci
+>>>>>>> 23f2c17a40b5fd447ee39702e4cb79a05db8edfb
 
 on:
   push:
@@ -6,6 +10,7 @@ on:
   pull_request:
 
 jobs:
+<<<<<<< HEAD
   quality:
     runs-on: ubuntu-latest
     strategy:
@@ -19,6 +24,23 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Installer les dependances
+=======
+  qualite:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12", "3.15"]  # version minimale et version des salles
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # tout l'historique : SonarQube repère le « nouveau code »
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Installer les dépendances
+>>>>>>> 23f2c17a40b5fd447ee39702e4cb79a05db8edfb
         run: python -m pip install -r requirements.txt
       - name: Lint et formatage
         run: |
@@ -29,5 +51,8 @@ jobs:
       - name: Analyse SonarQube Cloud
         if: matrix.python-version == '3.15' && env.SONAR_TOKEN != ''
         uses: SonarSource/sonarqube-scan-action@v8
+<<<<<<< HEAD
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+=======
+>>>>>>> 23f2c17a40b5fd447ee39702e4cb79a05db8edfb
