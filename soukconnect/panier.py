@@ -2,21 +2,25 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from decimal import Decimal
 
 from soukconnect.client import Client
 from soukconnect.produit import Produit, verifier_quantite
 
 
+@dataclass
 class LignePanier:
     """Un produit et sa quantité dans le panier."""
 
-    def __init__(self, produit: Produit, quantite: int):
-        verifier_quantite(quantite)
-        self.produit = produit
-        self.quantite = quantite
+    produit: Produit
+    quantite: int
+
+    def __post_init__(self) -> None:
+        verifier_quantite(self.quantite)
 
     def sous_total(self) -> Decimal:
+        """Sous-total de la ligne en Decimal."""
         return self.produit.prix * self.quantite
 
     def __repr__(self) -> str:
@@ -30,7 +34,7 @@ class Panier:
     la réservation a lieu quand la commande est passée.
     """
 
-    def __init__(self, client: Client):
+    def __init__(self, client: Client) -> None:
         self._client = client
         self._lignes: dict[str, LignePanier] = {}  # clé : SKU du produit
 
@@ -52,34 +56,44 @@ class Panier:
         verifier_quantite(quantite)
         total = self.quantite_de(produit) + quantite
         produit.verifier_disponibilite(total)
-        if produit.sku in self._lignes:
-            self._lignes[produit.sku].quantite = total
+
+        ligne = self._lignes.get(produit.sku)
+        if ligne is not None:
+            ligne.quantite = total
         else:
             self._lignes[produit.sku] = LignePanier(produit, total)
 
     def retirer(self, produit: Produit, quantite: int | None = None) -> None:
         """Retire une quantité, ou toute la ligne si quantite vaut None ; KeyError si absent."""
-        if produit.sku not in self._lignes:
-            raise KeyError(produit.sku)
+        sku = produit.sku
+        ligne = self._lignes.get(sku)
+        if ligne is None:
+            raise KeyError(sku)
+
         if quantite is None:
-            del self._lignes[produit.sku]
+            del self._lignes[sku]
             return
+
         verifier_quantite(quantite)
-        restant = self._lignes[produit.sku].quantite - quantite
+        restant = ligne.quantite - quantite
         if restant <= 0:
-            del self._lignes[produit.sku]
+            del self._lignes[sku]
         else:
-            self._lignes[produit.sku].quantite = restant
+            ligne.quantite = restant
 
     def changer_quantite(self, produit: Produit, quantite: int) -> None:
-        """Remplace la quantité d'un produit après vérification du stock."""
+        """Remplace la quantité d'un produit après vérification du stock (0 supprime la ligne)."""
+        if quantite == 0:
+            self._lignes.pop(produit.sku, None)
+            return
+
         verifier_quantite(quantite)
         produit.verifier_disponibilite(quantite)
         self._lignes[produit.sku] = LignePanier(produit, quantite)
 
     def nombre_articles(self) -> int:
         """Nombre total d'articles (somme des quantités) dans le panier."""
-        return sum(ligne.quantite for ligne in self._lignes.values())
+        return sum((ligne.quantite for ligne in self._lignes.values()), 0)
 
     def sous_total(self) -> Decimal:
         """Somme des sous-totaux en Decimal."""
@@ -87,7 +101,7 @@ class Panier:
 
     def est_vide(self) -> bool:
         """Indique si le panier ne contient aucune ligne."""
-        return len(self._lignes) == 0
+        return not self._lignes
 
     def vider(self) -> None:
         """Supprime toutes les lignes du panier."""

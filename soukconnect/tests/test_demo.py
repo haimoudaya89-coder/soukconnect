@@ -1,4 +1,4 @@
-from soukconnect import demo
+﻿from soukconnect import demo
 
 
 def test_le_scenario_de_demonstration_s_execute(capsys):
