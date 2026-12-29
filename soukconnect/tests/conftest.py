@@ -52,4 +52,3 @@ def panier_rempli(youssef, huile, tajine) -> Panier:
 @pytest.fixture
 def commande_en_attente(panier_rempli) -> Commande:
     return Commande.depuis_panier(panier_rempli)  # 519,80 DH : livraison offerte
-

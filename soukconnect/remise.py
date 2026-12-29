@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+from datetime import date
 from decimal import Decimal
 from typing import Protocol
 
+from soukconnect.code_promo import CodePromo
 from soukconnect.outils import arrondir
 
 
@@ -30,3 +33,13 @@ class RemisePro:
 
     def appliquer(self, montant: Decimal) -> Decimal:
         return arrondir(montant * (1 - self.TAUX))
+
+
+@dataclass(frozen=True)
+class RemiseCodePromo:
+    code_promo: CodePromo
+    aujourd_hui: date
+
+    def appliquer(self, montant: Decimal) -> Decimal:
+        remise = self.code_promo.remise(montant, self.aujourd_hui)
+        return arrondir(max(Decimal("0.00"), montant - remise))

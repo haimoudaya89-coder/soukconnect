@@ -78,9 +78,7 @@ class Commande:
         ]
 
     @classmethod
-    def depuis_panier(
-        cls, panier: Panier, remise: PolitiqueRemise | None = None
-    ) -> Commande:
+    def depuis_panier(cls, panier: Panier, remise: PolitiqueRemise | None = None) -> Commande:
         """Crée la commande depuis un panier, en réservant chaque produit.
 
         Si un produit manque, les réservations déjà faites sont libérées

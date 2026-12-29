@@ -14,12 +14,8 @@ from soukconnect.produit import ProduitEnStock
 def main() -> None:
     # Fatima publie deux produits de sa coopérative
     mogador = Cooperative("Coopérative Argan Mogador", "Essaouira")
-    huile = ProduitEnStock(
-        "ARG-250", "Huile d'argan 250 ml", Decimal("149.90"), 20, mogador
-    )
-    amlou = ProduitEnStock(
-        "ARG-310", "Amlou aux amandes 300 g", Decimal("89.00"), 12, mogador
-    )
+    huile = ProduitEnStock("ARG-250", "Huile d'argan 250 ml", Decimal("149.90"), 20, mogador)
+    amlou = ProduitEnStock("ARG-310", "Amlou aux amandes 300 g", Decimal("89.00"), 12, mogador)
     mogador.publier(huile)
     mogador.publier(amlou)
 
@@ -33,10 +29,7 @@ def main() -> None:
 
     print(f"Commande {commande.numero} — {commande.statut.value}")
     for ligne in commande.lignes:
-        print(
-            f"  {ligne.quantite} × {ligne.produit.nom} : "
-            f"{formater_prix(ligne.sous_total)}"
-        )
+        print(f"  {ligne.quantite} × {ligne.produit.nom} : {formater_prix(ligne.sous_total)}")
     print(f"  Livraison : {formater_prix(commande.frais_livraison())}")
     print(f"  Total     : {formater_prix(commande.total())}")
     print(f"Stock restant d'huile : {huile.stock}")
