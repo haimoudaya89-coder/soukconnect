@@ -28,7 +28,7 @@ FRAIS_LIVRAISON = Decimal("35")
 
 class StatutCommande(Enum):
     EN_ATTENTE = "en_attente"
-    PAYEE = "payee"
+    PAYEE = "payée"
     EXPEDIEE = "expediee"
     LIVREE = "livree"
     ANNULEE = "annulee"

@@ -20,6 +20,9 @@ class Pile[T]:
             raise IndexError("Pile vide")
         return self._items[-1]
 
+    def vider(self) -> None:
+        self._items.clear()
+
     def est_vide(self) -> bool:
         return not self._items
 

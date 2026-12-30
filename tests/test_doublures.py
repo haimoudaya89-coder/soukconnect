@@ -4,7 +4,6 @@ from decimal import Decimal
 from unittest.mock import Mock
 
 import pytest
-
 from soukconnect.commande import StatutCommande
 from soukconnect.exceptions import PaiementRefuse
 from soukconnect.paiement import PaiementCarte, PasserelleBancaire, PasserelleSimulee
